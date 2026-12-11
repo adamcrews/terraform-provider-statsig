@@ -17,3 +17,11 @@ func useStateForUnknown(s schema.Schema, name string) {
 	attribute.PlanModifiers = append(attribute.PlanModifiers, stringplanmodifier.UseStateForUnknown())
 	s.Attributes[name] = attribute
 }
+
+// markSensitive redacts an attribute in plan output and requires outputs that
+// expose it to be marked sensitive. Applied here so regeneration keeps it.
+func markSensitive(s schema.Schema, name string) {
+	attribute := s.Attributes[name].(schema.StringAttribute)
+	attribute.Sensitive = true
+	s.Attributes[name] = attribute
+}

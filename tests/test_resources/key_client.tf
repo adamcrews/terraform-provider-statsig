@@ -7,4 +7,5 @@ resource "statsig_keys" "client_key" {
 
 output "client_key" {
   value = statsig_keys.client_key
+  sensitive = true
 }

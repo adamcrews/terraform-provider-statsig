@@ -6,4 +6,5 @@ resource "statsig_keys" "console_key" {
 
 output "console_key" {
   value = statsig_keys.console_key
+  sensitive = true
 }
